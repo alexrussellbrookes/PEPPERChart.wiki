@@ -6,10 +6,10 @@ Let’s return to the creation of a charting visualization. Two objects are requ
 
 **Example of simple chart construction**
 
-`WebView webView = (WebView) findViewById(R.id.webView);`
-`ChartHolder chartHolder = new ChartHolder(activity);`
-`AreaChart areaChart = new AreaChart(new ChartModelBi(), data, "date", "level", true, false);`
-`chartHolder.addChart(areaChart);`
-`ChartViewHandler handler = new ChartViewHandler(webView, chartHolder);`
+`WebView webView = (WebView) findViewById(R.id.webView);`<br/>
+`ChartHolder chartHolder = new ChartHolder(activity);`<br/>
+`AreaChart areaChart = new AreaChart(new ChartModelBi(), data, "date", "level", true, false);`<br/>
+`chartHolder.addChart(areaChart);`<br/>
+`ChartViewHandler handler = new ChartViewHandler(webView, chartHolder);`<br/>
 `handler.loadCharts();`
 
