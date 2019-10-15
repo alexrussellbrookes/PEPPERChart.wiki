@@ -2,3 +2,21 @@ PEPPERChart allows users to create standard chart types using chart templates. T
 
 There are a number of parameters common to all chart templates. Each chart template requires a **ChartModel** variable to be supplied as a parameter. The **ChartModel** classes contain a standardized pattern for the data structures and formatting of each chart template. These classes are not manipulated directly by the user. A new **ChartModel** object is simply supplied as a parameter to the chart’s constructor. The **ChartModelMono** is used by pie charts alone; the **ChartModelBi** is used by all charting types using bivariate (x and y) data; and the **ChartModelMult** is used by bar charts, which may contain several y coordinates for each x coordinate.
 
+# Supplying charts with data
+
+Naturally, each chart template must be supplied with data. The charting library handles data in JSON form, making use of Android’s JSONArray class to ensure correctness. The names of the variables in the JSONArray are supplied to the chart constructor as further parameters. The JSON data should be arranged in a standard form, depending on the kind of chart. There are three data forms:
+1. Proportional data for pie charts
+2. Bivariate data for line charts, area charts and scatter plots 
+3. Multivariate data for bar charts and bubble charts
+
+The first two data forms always follow the same form. There are, however, two different forms for multivariate data. Let us review each of them one by one.
+
+## Proportional data
+Suppose we wanted to create a pie chart to represent a region’s consumption of fruit, with each’s fruit share of the total consumption. We would use a JSON array in the following form:
+`[{"fruit": "oranges", "percentage": 21}, ... {"fruit": "apples", "percentage": 18}]`
+The pie chart’s constructor needs to be called with the String `"fruit"` as the labelName parameter and `"percentage"` as the valueName parameter. Strictly speaking, only the values are needed to draw the pie chart, but giving each value a label allows the user to learn which entities have a particular share of the total. Instead of adding labels directly onto the sections of the pie, users may create a legend alongside the pie chart.
+
+## Bivariate data
+Bivariate data follows a similar form. If we were creating a line chart with a list of dates and stock prices, we might call the constructor with a JSON array resembling the following:
+`[{"date": "1/3/2007 9:00", "price": 95}, ... {"date": "31/12/2007 9:00", "price": 195}]`
+We would then supply the line chart’s constructor with `"date"` as the xDataName parameter and `"price"` as the yDataName parameter. These parameters tell the chart how to access the data from the JSON array and let it know which variable will supply the x-coordinate and which the y-coordinate. Note that all the chart types using bivariate data can take either time entries or numerical entries for their x-coordinates. The result of the data inputs for this example would look something like this:
