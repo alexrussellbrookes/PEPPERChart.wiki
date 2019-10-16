@@ -28,3 +28,30 @@ The bar chart takes one JSON object per bar. The variable names are supplied as 
 The String `"profession"` serves as the xDataName parameter. It lets the chart know the variable name for each data item’s identifier. Because a bar chart displays categorical data along the x-axis, its must take String values for its xData field.The String array keys contains `"Men"` and `"Women"`. These are the two variables which will appear as sections of the bar. The result looks like this:
 
 ![](https://github.com/alexrussellbrookes/PEPPERChart/blob/master/images/EmployeesFinal.jpg)
+
+## Multivariate data: Bubble charts
+A bubble chart takes three variables. As with bivariate chart types, it takes a x- and y-coordinate to position the bubble on the chart. It also takes a third variable which indicates the radius of each bubble. A chart illustrating the relationship between the planets’ distance from the sun and the length of their orbit (simultaneously illustrating their diameter) would take a JSON array like this:
+`[{"planet": "Mercury", "diameter": 4876, "orbit": 88, "distance": 57.9}, ... {"planet": "Mars", "diameter": 6792, "orbit": 687, "distance": 227.9}]`
+The bubble chart constructor takes "distance" as its xDataType parameter, "orbit" as its yDataType parameter and "diameter" as its zDataType parameter. The zDataType tells the chart which variable will be used to assign the radius of the bubbles. As with the pie chart, it would be possible to display a bubble chart without a label field for each item, but this would not be helpful for the viewer. In order to set a label on each planet, the user would call the `setLabel()` method with `"planet"` as a parameter. The result would resemble this:
+
+![](https://github.com/alexrussellbrookes/PEPPERChart/blob/master/images/BubbleLabels.jpg)
+
+## Using time and date data
+Datetime data can be used for values presented on the xAxis. Dates and times must be supplied as a String in the form:
+`dd-mm-YY HH:MM`.
+- `dd` is the day of the month as a decimal number [01,31]
+- `mm` is the month as a decimal number [01,12]
+- `YY` is the year with century as a decimal number
+- `HH` is the hour (24-hour clock) as a decimal number [00,23] 
+- `MM` is the minute as a decimal number [00,59]
+
+## Convenience methods for assembling JSON time-date data
+The library contains two convenience methods in the **ChartUtils** class for assembling time-date data for use with the library. Calling the `getJSONDate()` method with a date-time value in long form and a String to identify the field name will create a JSONObject with the time data correctly formatted. (The long value represents the number of milliseconds since the standard base time, according to the model of the java.util.Date class). The resulting JSONObject can then be joined with a double value and its String identifier to form a x and y-value tuple that can be supplied to the library as time series data.
+
+Example code to create a tuple with date and stock price:
+
+`JSONArray dateArray = new JSONArray();
+Date date = dataRep.getDate();
+JSONObject dateObject = ChartUtils.getJSONDate("date", date.getTime());
+JSONObject dateTuple = getJSONDateTuple(dateObject, "price", 12.50);
+dateArray.put(dateTuple);`
