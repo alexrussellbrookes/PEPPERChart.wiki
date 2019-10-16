@@ -20,3 +20,4 @@ The pie chart’s constructor needs to be called with the String `"fruit"` as th
 Bivariate data follows a similar form. If we were creating a line chart with a list of dates and stock prices, we might call the constructor with a JSON array resembling the following:
 `[{"date": "1/3/2007 9:00", "price": 95}, ... {"date": "31/12/2007 9:00", "price": 195}]`
 We would then supply the line chart’s constructor with `"date"` as the xDataName parameter and `"price"` as the yDataName parameter. These parameters tell the chart how to access the data from the JSON array and let it know which variable will supply the x-coordinate and which the y-coordinate. Note that all the chart types using bivariate data can take either time entries or numerical entries for their x-coordinates. The result of the data inputs for this example would look something like this:
+![](https://github.com/alexrussellbrookes/PEPPERChart/blob/master/images/StocksBlue.jpg)
