@@ -50,8 +50,8 @@ The library contains two convenience methods in the **ChartUtils** class for ass
 
 Example code to create a tuple with date and stock price:
 
-`JSONArray dateArray = new JSONArray();
-Date date = dataRep.getDate();
-JSONObject dateObject = ChartUtils.getJSONDate("date", date.getTime());
-JSONObject dateTuple = getJSONDateTuple(dateObject, "price", 12.50);
-dateArray.put(dateTuple);`
+`JSONArray dateArray = new JSONArray();`<br/>
+`Date date = dataRep.getDate();`<br/>
+`JSONObject dateObject = ChartUtils.getJSONDate("date", date.getTime());`<br/>
+`JSONObject dateTuple = getJSONDateTuple(dateObject, "price", 12.50);`<br/>
+`dateArray.put(dateTuple);`
