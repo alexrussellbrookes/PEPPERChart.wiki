@@ -2,3 +2,4 @@
 2. [Creating a chart using a template](https://github.com/alexrussellbrookes/PEPPERChart/wiki/Creating-a-chart-using-a-template)
 3. [Customizing charts](https://github.com/alexrussellbrookes/PEPPERChart/wiki/Customizing-charts)
 4. [Updating charts](https://github.com/alexrussellbrookes/PEPPERChart/wiki/Updating-charts)
+5. [Custom components](https://github.com/alexrussellbrookes/PEPPERChart/wiki/Custom-components)
