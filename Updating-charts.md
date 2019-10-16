@@ -1,10 +1,11 @@
 All chart types may be updated. In order to allow a chart to be updated, the user must pass the chart constructor’s update parameter a `true` value. The charting library will then create a **ChartUpdate** object for the chart. The user must also assign the chart a String identifier using the `setChartID()` method. Assigning an identifier to a chart is generally a good practice. In order to define what is to occur during the update, the user needs access to a **ChartUpdate** object which can be obtained by calling the `getChartUpdate()` method on the **ChartHolder** object, giving the chart’s String ID as a parameter. The **ChartUpdate** object must then be assigned a String of JSON data, using the `setUpdateString()` method. The update String must contain the full data set that will be supplied to the chart (not just the new values). The data must be in the same form as before, and the variable names must remain the same, or the update will not work. Lastly, the user calls the `loadUpdate()` method on the **ChartUpdate** object in order to send the update to the **WebView**.
 
 **Example code:**
-
-`ChartUpdate chartUpdate = chartHolder.getChartUpdate("stocks");`<br/>
-`chartUpdate.setUpdateString(newStockData);`<br/>
-`handler.loadUpdate(chartUpdate);`<br/>
+```java
+ChartUpdate chartUpdate = chartHolder.getChartUpdate("stocks");
+chartUpdate.setUpdateString(newStockData);
+handler.loadUpdate(chartUpdate);
+```
 
 ## Update animations
 
